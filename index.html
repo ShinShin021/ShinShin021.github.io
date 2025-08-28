@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>쇼츠 게임 플랫폼 인터랙티브 보고서</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals -->
+    <!-- Application Structure Plan: The application is designed as a thematic, single-page dashboard rather than a linear report. It uses a fixed sidebar for navigation between key conceptual areas: '개요 (Overview)', '핵심 플레이 루프 (Core Loop)', '성장 시스템 (Growth System)', and '동기 부여 요소 (Engagement)'. This structure was chosen because the source report describes a complex system of interconnected features. A thematic approach allows a user (e.g., a stakeholder, developer) to explore the system based on concepts (e.g., "How do we retain users?") rather than reading linearly. The core loop is visualized interactively as it's the central value proposition. This design prioritizes intuitive exploration and synthesis of the platform's mechanics over simple presentation. -->
+    <!-- Visualization & Content Choices: 
+        1. Core Gameplay Loop -> Goal: Explain the user journey and reward cycle. -> Viz/Method: Interactive flowchart diagram using HTML/CSS. -> Interaction: Clicking on a stage in the loop highlights it and displays a detailed description. -> Justification: This makes the platform's core mechanic tangible and easy to follow, breaking down the cycle into clear, digestible steps.
+        2. XP Sources -> Goal: Show how users progress. -> Viz/Method: Bar Chart. -> Interaction: Hovering over bars shows tooltips with specific XP sources. -> Justification: A bar chart is the clearest way to compare the contribution of different activities to user progression. -> Library: Chart.js.
+        3. Engagement Features -> Goal: Showcase the variety of retention mechanics. -> Viz/Method: A grid of interactive cards. -> Interaction: Clicking a card reveals detailed information about that feature. -> Justification: A card grid is highly scannable and allows users to quickly grasp the breadth of features and explore only those of interest, preventing information overload.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body { font-family: 'Noto Sans KR', sans-serif; scroll-behavior: smooth; }
+        .content-section { display: none; }
+        .content-section.active { display: block; }
+        .chart-container { position: relative; width: 100%; max-width: 600px; margin-left: auto; margin-right: auto; height: 300px; max-height: 400px; }
+        @media (min-width: 768px) { .chart-container { height: 350px; } }
+        .flow-item { transition: all 0.3s ease; }
+        .flow-item.active { transform: scale(1.05); border-color: #F59E0B; background-color: #FFFBEB; }
+        .nav-item { transition: all 0.2s ease; }
+        .nav-item.active { background-color: #F59E0B; color: white; }
+        .card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05); }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800">
+
+    <div class="flex flex-col md:flex-row min-h-screen">
+        <aside class="w-full md:w-64 bg-white border-b md:border-r border-stone-200 p-4 md:p-6 sticky top-0 md:h-screen">
+            <h1 class="text-2xl font-bold text-amber-600 mb-2">쇼츠 게임 플랫폼</h1>
+            <p class="text-sm text-stone-500 mb-8">인터랙티브 기획안</p>
+            <nav>
+                <ul>
+                    <li><a href="#overview" class="nav-item block font-semibold py-2 px-4 rounded-lg mb-2 cursor-pointer">개요</a></li>
+                    <li><a href="#core-loop" class="nav-item block font-semibold py-2 px-4 rounded-lg mb-2 cursor-pointer">핵심 플레이 루프</a></li>
+                    <li><a href="#growth-system" class="nav-item block font-semibold py-2 px-4 rounded-lg mb-2 cursor-pointer">성장 시스템</a></li>
+                    <li><a href="#engagement" class="nav-item block font-semibold py-2 px-4 rounded-lg mb-2 cursor-pointer">동기 부여 요소</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="flex-1 p-4 sm:p-6 md:p-10">
+            <div id="overview" class="content-section">
+                <h2 class="text-3xl font-bold mb-4">플랫폼 개요</h2>
+                <p class="text-lg text-stone-600 mb-6">본 문서는 스크롤 기반의 '쇼츠 게임' 플랫폼 기획안을 시각적으로 탐색할 수 있도록 구성되었습니다. 사용자는 짧고 직관적인 게임을 지속적으로 즐기며, 미션 달성을 통해 얻은 보상으로 실질적인 상품을 획득할 수 있습니다. 이 인터랙티브 보고서는 플랫폼의 핵심 구조와 사용자 경험의 흐름을 이해하는 데 도움을 줄 것입니다.</p>
+                <div class="grid md:grid-cols-3 gap-6 text-center">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200">
+                        <div class="text-4xl mb-3">🎮</div>
+                        <h3 class="text-xl font-bold mb-2">무한한 게임 피드</h3>
+                        <p class="text-stone-600">스크롤만으로 새로운 게임을 계속해서 발견하고 플레이하는 즐거움을 제공합니다.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200">
+                        <div class="text-4xl mb-3">⏱️</div>
+                        <h3 class="text-xl font-bold mb-2">짧고 직관적인 플레이</h3>
+                        <p class="text-stone-600">평균 1분 내외의 짧은 플레이 타임으로 누구나 부담 없이 즐길 수 있습니다.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200">
+                        <div class="text-4xl mb-3">🎁</div>
+                        <h3 class="text-xl font-bold mb-2">실질적인 보상</h3>
+                        <p class="text-stone-600">획득한 포인트로 커피 쿠폰 등 다양한 현물 상품을 교환할 수 있습니다.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="core-loop" class="content-section">
+                <h2 class="text-3xl font-bold mb-4">핵심 플레이 루프</h2>
+                <p class="text-lg text-stone-600 mb-8">사용자는 '플레이 → 보상 → 사용'으로 이어지는 명확한 순환 구조를 통해 지속적인 재미와 목적성을 느낍니다. 아래 각 단계를 클릭하여 상세 내용을 확인해보세요.</p>
+                <div class="flex flex-col lg:flex-row items-center justify-center gap-4 mb-8">
+                    <div id="flow-1" class="flow-item w-full lg:w-48 p-4 border-2 border-stone-300 rounded-lg text-center cursor-pointer">
+                        <div class="text-3xl mb-2">🕹️</div>
+                        <h4 class="font-bold">게임 플레이</h4>
+                    </div>
+                    <div class="text-2xl text-stone-400">→</div>
+                    <div id="flow-2" class="flow-item w-full lg:w-48 p-4 border-2 border-stone-300 rounded-lg text-center cursor-pointer">
+                        <div class="text-3xl mb-2">🎯</div>
+                        <h4 class="font-bold">미션 달성</h4>
+                    </div>
+                    <div class="text-2xl text-stone-400">→</div>
+                    <div id="flow-3" class="flow-item w-full lg:w-48 p-4 border-2 border-stone-300 rounded-lg text-center cursor-pointer">
+                        <div class="text-3xl mb-2">🎟️</div>
+                        <h4 class="font-bold">룰렛 티켓 획득</h4>
+                    </div>
+                    <div class="text-2xl text-stone-400">→</div>
+                    <div id="flow-4" class="flow-item w-full lg:w-48 p-4 border-2 border-stone-300 rounded-lg text-center cursor-pointer">
+                        <div class="text-3xl mb-2">💎</div>
+                        <h4 class="font-bold">포인트 획득</h4>
+                    </div>
+                     <div class="text-2xl text-stone-400">→</div>
+                    <div id="flow-5" class="flow-item w-full lg:w-48 p-4 border-2 border-stone-300 rounded-lg text-center cursor-pointer">
+                        <div class="text-3xl mb-2">☕</div>
+                        <h4 class="font-bold">상품 교환</h4>
+                    </div>
+                </div>
+                <div id="flow-details" class="bg-white p-6 rounded-xl shadow-sm border border-stone-200 min-h-[120px]">
+                    <p class="text-stone-700">각 단계를 클릭하여 설명을 확인하세요.</p>
+                </div>
+            </div>
+
+            <div id="growth-system" class="content-section">
+                <h2 class="text-3xl font-bold mb-4">성장 시스템: 레벨과 등급</h2>
+                <p class="text-lg text-stone-600 mb-8">사용자는 플랫폼 내 활동을 통해 경험치를 얻고 레벨을 올릴 수 있습니다. 레벨 상승은 더 많은 보상과 새로운 콘텐츠를 해금하는 핵심 동기가 됩니다.</p>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200">
+                        <h3 class="text-xl font-bold mb-4 text-center">경험치(XP) 획득 요소</h3>
+                        <div class="chart-container">
+                            <canvas id="xpChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200">
+                        <h3 class="text-xl font-bold mb-4 text-center">등급 상승 혜택</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <span class="text-amber-500 text-xl mr-3">▲</span>
+                                <div>
+                                    <h4 class="font-semibold">최대 티켓 수 증가</h4>
+                                    <p class="text-sm text-stone-600">하루에 획득 가능한 룰렛 티켓의 최대치가 레벨에 따라 100장까지 상승합니다.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-amber-500 text-xl mr-3">▲</span>
+                                <div>
+                                    <h4 class="font-semibold">미션 개수 증가</h4>
+                                    <p class="text-sm text-stone-600">매일 제공되는 일일 미션의 개수가 늘어나 추가 보상 기회를 제공합니다.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-amber-500 text-xl mr-3">▲</span>
+                                <div>
+                                    <h4 class="font-semibold">주간 미션 해금</h4>
+                                    <p class="text-sm text-stone-600">일정 등급 도달 시, 더 큰 보상을 제공하는 주간 미션 콘텐츠가 활성화됩니다.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div id="engagement" class="content-section">
+                <h2 class="text-3xl font-bold mb-4">동기 부여 요소</h2>
+                <p class="text-lg text-stone-600 mb-8">사용자의 재방문과 지속적인 플레이를 유도하기 위한 다양한 장치들입니다. 각 카드를 클릭하여 상세 내용을 확인해보세요.</p>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="card bg-white p-6 rounded-xl shadow-sm border border-stone-200 cursor-pointer" data-detail="detail-1">
+                        <h3 class="text-xl font-bold mb-2">업적 시스템 🏆</h3>
+                        <p class="text-stone-600">단 한 번만 달성 가능한 특별 미션들을 통해 성취감을 제공하고 특별 보상을 지급합니다.</p>
+                    </div>
+                    <div class="card bg-white p-6 rounded-xl shadow-sm border border-stone-200 cursor-pointer" data-detail="detail-2">
+                        <h3 class="text-xl font-bold mb-2">랭킹 시스템 🥇</h3>
+                        <p class="text-stone-600">게임별 주간 랭킹을 제공하여 경쟁심을 자극하고 상위권 유저에게 보상을 지급합니다.</p>
+                    </div>
+                    <div class="card bg-white p-6 rounded-xl shadow-sm border border-stone-200 cursor-pointer" data-detail="detail-3">
+                        <h3 class="text-xl font-bold mb-2">연속 출석체크 🗓️</h3>
+                        <p class="text-stone-600">7일, 14일 등 특정 기간 연속 출석 시 포인트 보상을 지급하여 매일의 접속을 유도합니다.</p>
+                    </div>
+                    <div class="card bg-white p-6 rounded-xl shadow-sm border border-stone-200 cursor-pointer" data-detail="detail-4">
+                        <h3 class="text-xl font-bold mb-2">일일/주간 미션 📝</h3>
+                        <p class="text-stone-600">매일, 매주 새로운 플랫폼 미션을 제공하여 꾸준한 플레이 목표를 제시합니다.</p>
+                    </div>
+                    <div class="card bg-white p-6 rounded-xl shadow-sm border border-stone-200 cursor-pointer" data-detail="detail-5">
+                        <h3 class="text-xl font-bold mb-2">AI: 라이벌 매치 ⚔️</h3>
+                        <p class="text-stone-600">매일 비슷한 실력의 유저들과 자동으로 라이벌 그룹을 형성하여 경쟁을 통한 추가 보상을 제공합니다.</p>
+                    </div>
+                    <div class="card bg-white p-6 rounded-xl shadow-sm border border-stone-200 cursor-pointer" data-detail="detail-6">
+                        <h3 class="text-xl font-bold mb-2">AI: 미스터리 스탬프 ✨</h3>
+                        <p class="text-stone-600">미션 10회 달성 시마다 랜덤 스탬프를 지급, 모두 모으면 특별 선물 상자를 열 수 있습니다.</p>
+                    </div>
+                </div>
+                <div id="engagement-details" class="mt-8 bg-white p-6 rounded-xl shadow-sm border border-stone-200 min-h-[120px]" style="display: none;">
+                    <h4 id="detail-title" class="text-xl font-bold mb-2"></h4>
+                    <p id="detail-content" class="text-stone-700"></p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const sections = document.querySelectorAll('.content-section');
+            const navLinks = document.querySelectorAll('.nav-item');
+
+            function showSection(hash) {
+                sections.forEach(section => {
+                    if ('#' + section.id === hash) {
+                        section.classList.add('active');
+                    } else {
+                        section.classList.remove('active');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    if (link.getAttribute('href') === hash) {
+                        link.classList.add('active');
+                    } else {
+                        link.classList.remove('active');
+                    }
+                });
+            }
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = link.getAttribute('href');
+                    history.pushState(null, null, targetId);
+                    showSection(targetId);
+                });
+            });
+
+            const initialHash = window.location.hash || '#overview';
+            showSection(initialHash);
+
+            window.addEventListener('popstate', () => {
+                showSection(window.location.hash || '#overview');
+            });
+
+            const flowItems = document.querySelectorAll('.flow-item');
+            const flowDetails = document.getElementById('flow-details');
+            const flowData = {
+                'flow-1': { title: '게임 플레이', content: '사용자는 스크롤을 통해 다양한 미니게임을 발견하고 즉시 플레이합니다. 각 게임은 1분 내외로 짧고 직관적입니다.' },
+                'flow-2': { title: '미션 달성', content: '각 게임에는 \'다른 색 45개 맞추기\'와 같은 명확한 미션이 주어집니다. 미션 난이도는 전 날 미션을 클리어했다면 그 보다 더 어렵게 제공 됩니다.' },
+                'flow-3': { title: '룰렛 티켓 획득', content: '각 게임에서 하루에 한 번만 룰렛 티켓을 얻을 수 있으며 획득 가능한 최대 룰렛 티켓 개수는 등급 또는 레벨이 오르면 증가합니다.' },
+                'flow-4': { title: '포인트 획득', content: '룰렛 페이지에서 티켓을 사용하여 1P부터 100P까지 랜덤한 포인트를 획득합니다. \'꽝\'이 나올 수도 있습니다.' },
+                'flow-5': { title: '상품 교환', content: '모은 포인트는 포인트 상점에서 커피 쿠폰, 기프트 카드 등 실제 가치를 지닌 상품으로 교환하여 사용할 수 있습니다.' }
+            };
+
+            flowItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    flowItems.forEach(i => i.classList.remove('active'));
+                    item.classList.add('active');
+                    const data = flowData[item.id];
+                    flowDetails.innerHTML = `<h4 class="font-bold text-lg mb-2">${data.title}</h4><p>${data.content}</p>`;
+                });
+            });
+
+            const xpCtx = document.getElementById('xpChart');
+            if(xpCtx) {
+                new Chart(xpCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['게임 플레이', '일일/주간 미션', '업적 달성', '출석체크'],
+                        datasets: [{
+                            label: '획득 경험치 비중',
+                            data: [30, 50, 15, 5],
+                            backgroundColor: ['#FBBF24', '#F59E0B', '#D97706', '#B45309'],
+                            borderColor: '#ffffff',
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return `${context.label}: ${context.raw}%`;
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: { beginAtZero: true, grid: { color: '#f0f0f0' } },
+                            x: { grid: { display: false } }
+                        }
+                    }
+                });
+            }
+
+            const engagementCards = document.querySelectorAll('.card');
+            const detailContainer = document.getElementById('engagement-details');
+            const detailTitle = document.getElementById('detail-title');
+            const detailContent = document.getElementById('detail-content');
+            
+            const engagementDetailsData = {
+                'detail-1': { title: '업적 시스템 🏆', content: '사용자 당 1회만 클리어 가능한 미션입니다. 예를 들어 \'50종류 게임 미션 클리어\' 또는 \'10개 게임에서 랭킹 1위 달성\' 등이 있으며, 달성 시 경험치, 티켓, 프로필 꾸미기 아이템 등 특별한 보상을 제공하여 장기적인 목표를 제시합니다.' },
+                'detail-2': { title: '랭킹 시스템 🥇', content: '각 게임별로 주간 랭킹을 제공합니다. 매주 순위가 초기화되며, 상위권에 오른 사용자에게는 추가 룰렛 티켓을 보상으로 지급하여 경쟁과 명예의 즐거움을 더합니다. 랭킹에는 사용자의 프로필 이미지가 노출됩니다.' },
+                'detail-3': { title: '연속 출석체크 🗓️', content: '매일 접속하는 습관을 만들기 위한 장치입니다. 7일, 14일, 21일, 30일 등 특정 기간 동안 연속으로 출석하면, 게임 플레이와 별개로 보너스 포인트를 지급하여 꾸준한 재방문을 유도합니다.' },
+                'detail-4': { title: '일일/주간 미션 📝', content: '게임별 미션 외에 플랫폼 차원의 목표를 제공합니다. \'20개 게임 미션 완료하기\' 같은 일일 미션과, \'6일 출석체크하기\'와 같이 일정 등급 이상이 되면 해금되는 주간 미션을 통해 추가적인 티켓 보상과 경험치를 얻을 수 있습니다.' },
+                'detail-5': { title: 'AI 제공 : 라이벌 매치 ⚔️', content: '매일 전날의 플레이 기록을 바탕으로 실력이 비슷한 5~10명의 사용자를 하나의 그룹으로 묶습니다. 그날 그룹 내에서 가장 많은 미션을 클리어한 순서대로 차등 보상을 지급하여, 경쟁을 통한 플레이 동기를 부여합니다.' },
+                'detail-6': { title: 'AI 제공 : 미스터리 스탬프 ✨', content: '게임 미션을 10번 완료할 때마다 랜덤 스탬프를 1개씩 지급합니다. 10개의 스탬프를 모두 모으면, 다양한 보상이 들어있는 선물 상자를 열 수 있는 기회를 제공하여 단기적인 목표 달성에 대한 기대감을 높입니다.' }
+            };
+
+            engagementCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const detailId = card.getAttribute('data-detail');
+                    const data = engagementDetailsData[detailId];
+                    detailTitle.textContent = data.title;
+                    detailContent.textContent = data.content;
+                    detailContainer.style.display = 'block';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
